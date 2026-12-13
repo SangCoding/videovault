@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 影仓 · VideoVault
 
 > 局域网优先的视频资料管理系统：不迁移、不转码，按原始目录与标签管理视频。
@@ -152,3 +153,7 @@ npm run dev
 本项目基于 [pureages/HideVideo](https://github.com/pureages/HideVideo) 二次开发，遵循 MIT 许可证，见 [LICENSE](LICENSE)。
 
 上游版权归其作者所有；本仓库在原项目基础上完成了界面、搜索、播放、目录管理与部署等方面的改造。第三方依赖遵循各自许可证。
+=======
+# videovault
+私有化的视频媒体中心，在浏览器访问，可根据视频库目录或者标签来播放视频。
+>>>>>>> 630337106fce2ae98ad52f6789a5e1cfab6ec1e9
