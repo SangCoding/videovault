@@ -1,0 +1,23 @@
+[Unit]
+Description=影仓 VideoVault
+After=network.target
+
+[Service]
+Type=simple
+User=companyvideo
+Group=companyvideo
+WorkingDirectory=/opt/company-video/app
+EnvironmentFile=/opt/company-video/config/.env
+ExecStart=/opt/company-video/app/hidevideo
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/srv/company-videos
+ReadWritePaths=/opt/company-video/data /opt/company-video/cache /opt/company-video/logs
+
+[Install]
+WantedBy=multi-user.target

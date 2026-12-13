@@ -1,0 +1,33 @@
+name: videovault
+
+services:
+  company-video:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        REGISTRY: ${REGISTRY:-docker.io}
+    image: company-video:1.0.0
+    restart: unless-stopped
+    env_file:
+      - ../config/.env
+    ports:
+      - "8080:8080"
+    environment:
+      APP_PORT: "8080"
+    volumes:
+      # 视频目录默认可写以支持删除/移动；仅浏览可改为 :ro。界面添加根目录时填 /srv/company-videos
+      - /srv/company-videos:/srv/company-videos:rw
+      - /opt/company-video/data:/app/data
+      - /opt/company-video/cache:/app/cache
+      - /opt/company-video/logs:/app/logs
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

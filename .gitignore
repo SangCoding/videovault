@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+
+/data/
+/cache/
+/logs/
+/config/.env
+
+frontend/node_modules/
+frontend/dist/
+
+# 本地交付的镜像包，建议上传 GitHub Releases 而不是提交到 Git
+release/*.tar.gz
